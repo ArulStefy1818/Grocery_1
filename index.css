@@ -1,0 +1,595 @@
+/* =========================
+   RESET
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+html, body {
+  height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f7f8fa;
+}
+
+#loader {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg,#410445,#A5158C);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+#loader.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* =========================
+   CONTENT BOX
+========================= */
+
+.loader-content {
+  text-align: center;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  animation: fadeUp 1s ease;
+}
+
+/* =========================
+   LOGO STYLING
+========================= */
+
+.loader-logo {
+  width: 200px;
+
+  /* white → golden (#fcd34d) effect */
+  filter: brightness(0) invert(1)
+          sepia(1) saturate(600%)
+          hue-rotate(10deg) brightness(1.1);
+}
+/* =========================
+   TITLE (H2)
+========================= */
+
+.loader-content h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+
+  background: linear-gradient(90deg, #fff, #fcd34d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* =========================
+   SUB TEXT (P)
+========================= */
+
+.loader-content p {
+  font-size: 0.95rem;
+  font-weight: 400;
+  opacity: 0.9;
+  letter-spacing: 0.5px;
+}
+
+/* =========================
+   DOT ANIMATION (optional)
+========================= */
+
+.dots {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.dots span {
+  width: 9px;
+  height: 9px;
+  background: #ffffff;
+  border-radius: 50%;
+  animation: bounce 1.2s infinite ease-in-out;
+}
+
+.dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(-12px);
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+  .loader-content img {
+    width: 75px;
+    height: 75px;
+  }
+
+  .loader-content h2 {
+    font-size: 1.4rem;
+  }
+
+  .loader-content p {
+    font-size: 0.85rem;
+  }
+}
+
+/* =========================
+   FIX HEADER SPACE ISSUE
+========================= */
+main {
+  flex: 1;
+  width: 100%;
+  padding-top: 100px; /* IMPORTANT for fixed header */
+}
+
+/* =========================
+   SECTION DEFAULT
+========================= */
+section {
+  padding: 70px 8%;
+}
+
+/* =========================
+   HEADER / FOOTER PLACEHOLDERS
+========================= */
+#header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 9999;
+}
+
+#footer {
+  width: 100%;
+  padding: 10px;
+  margin-top: auto;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #fff;
+  text-align: center;
+}
+
+/* SLIDES */
+.slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  animation: fadeSlide 30s infinite;
+  transform: scale(1.1);
+}
+
+/* 6 IMAGES */
+.slide-1 { background-image: url("bg_image1.webp"); animation-delay: 0s; }
+.slide-2 { background-image: url("bg_image2.webp"); animation-delay: 5s; }
+.slide-3 { background-image: url("bg_image3.webp"); animation-delay: 10s; }
+.slide-4 { background-image: url("bg_image4.webp"); animation-delay: 15s; }
+.slide-5 { background-image: url("bg_image5.webp"); animation-delay: 20s; }
+.slide-6 { background-image: url("bg_image6.webp"); animation-delay: 25s; }
+
+@keyframes fadeSlide {
+  0%   { opacity: 0; }
+  10%  { opacity: 1; }
+  25%  { opacity: 1; }
+  35%  { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* DARK OVERLAY */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+}
+
+/* HERO CONTENT */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  padding: 20px;
+}
+
+.hero-content h1 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.hero-content p {
+  font-size: 1.1rem;
+  color: #eee;
+  margin-bottom: 20px;
+}
+
+.hero-content button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg,#410445,#A5158C);
+  color: #fff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.hero-content button:hover {
+  transform: translateY(-3px);
+}
+
+/* =========================
+   GRID SYSTEM
+========================= */
+/* =========================
+   CATEGORIES SECTION
+========================= */
+
+.categories {
+  padding: 80px 8%;
+  background: linear-gradient(180deg, #f9fff9, #f3f7ff);
+}
+
+.categories h2 {
+  text-align: center;
+  font-size: 2.4rem;
+  margin-bottom: 40px;
+  color: #1f2937;
+  font-weight: 700;
+  position: relative;
+}
+
+/* underline effect */
+.categories h2::after {
+  content: "";
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(135deg,#410445,#A5158C);
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 10px;
+}
+
+/* =========================
+   GRID LAYOUT
+========================= */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 25px;
+}
+
+/* =========================
+   CATEGORY CARD
+========================= */
+
+.card {
+  background: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  position: relative;
+}
+
+/* IMAGE STYLE */
+.card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+/* TITLE */
+.card h3 {
+  padding: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+}
+
+/* =========================
+   HOVER EFFECT (REAL SHOP STYLE)
+========================= */
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+/* zoom image */
+.card:hover img {
+  transform: scale(1.1);
+}
+
+/* shine overlay */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.5),
+    transparent
+  );
+  transform: skewX(-20deg);
+}
+
+.card:hover::before {
+  animation: shine 0.8s ease;
+}
+
+@keyframes shine {
+  0% {
+    left: -75%;
+  }
+  100% {
+    left: 130%;
+  }
+}
+
+/* =========================
+   REVEAL ANIMATION SUPPORT
+========================= */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 992px) {
+  .categories h2 {
+    font-size: 2rem;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .categories {
+    padding: 50px 5%;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card img {
+    height: 200px;
+  }
+
+  .categories h2 {
+    font-size: 1.7rem;
+  }
+}
+
+/* CARD BASE */
+.card, .product, .review {
+  background: #fff;
+  padding: 18px;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+
+.card:hover,
+.product:hover,
+.review:hover {
+  transform: translateY(-8px);
+}
+
+/* IMAGES */
+.card img,
+.product img,
+.review img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+/* =========================
+   BANNER
+========================= */
+.banner {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.banner-box {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  background: #fff;
+  padding: 20px;
+  border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.banner-box img {
+  width: 120px;
+  height: 90px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+/* =========================
+   OFFER SECTION
+========================= */
+.offer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg,#410445,#A5158C);
+  color: #fff;
+  border-radius: 20px;
+  padding: 40px;
+  gap: 20px;
+}
+
+.offer img {
+  width: 250px;
+  border-radius: 15px;
+}
+
+/* =========================
+   REVEAL ANIMATION
+========================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+/* TABLET */
+@media (max-width: 992px) {
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero-content h1 {
+    font-size: 2.2rem;
+  }
+
+  .banner {
+    grid-template-columns: 1fr;
+  }
+
+  .offer {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .offer img {
+    width: 100%;
+    max-width: 280px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+
+  section {
+    padding: 40px 5%;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-content h1 {
+    font-size: 1.8rem;
+  }
+
+  .hero-content p {
+    font-size: 14px;
+  }
+
+  .banner-box {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  main {
+    padding-top: 90px;
+  }
+}
